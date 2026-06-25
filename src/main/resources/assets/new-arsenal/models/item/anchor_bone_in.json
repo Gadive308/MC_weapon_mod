@@ -1,6 +1,0 @@
-{
-  "parent": "new-arsenal:item/anchor_default_in",
-  "textures": {
-    "layer0": "new-arsenal:item/anchor_bone_in"
-  }
-}

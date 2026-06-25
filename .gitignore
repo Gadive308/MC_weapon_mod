@@ -2,3 +2,12 @@ assets/
 bin/
 build/
 run/
+.gradle/
+.github/
+gradle/
+build/
+build/classes/java/
+build/libs/
+build/reports/problems/
+build/resources/
+build/tmp/

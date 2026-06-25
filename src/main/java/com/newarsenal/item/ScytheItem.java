@@ -148,11 +148,11 @@ public class ScytheItem extends Item {
 
     public enum ScytheSkin {
         DEFAULT(0),
-        BONE(1),
-        FOLLY(2),
-        GILDED(3),
-        SCISSORS(5),
-        CARRION(6);
+        GILDED(1),
+        CARRION(2),
+        CLOWN(3),
+        SCISSORS(4),
+        FOLLY(5);
 
         public final int id;
 

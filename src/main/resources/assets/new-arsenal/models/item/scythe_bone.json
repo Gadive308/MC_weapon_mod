@@ -1,6 +1,0 @@
-{
-  "parent": "new-arsenal:item/scythe_default",
-  "textures": {
-    "layer0": "new-arsenal:item/scythe_bone"
-  }
-}

@@ -122,11 +122,10 @@ public class AnchorbladeItem extends Item {
 
     public enum AnchorbladeSkin {
         DEFAULT(0),
-        BONE(1),
-        HAZARD(2),
+        GILDED(1),
+        CARRION(2),
         LUX(3),
-        ENCRUSTED(4),
-        ROZE(5);
+        ENCRUSTED(4);
 
         public final int id;
 
