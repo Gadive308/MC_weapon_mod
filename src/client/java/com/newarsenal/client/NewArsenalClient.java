@@ -5,6 +5,7 @@ import com.newarsenal.client.render.BackWeaponRenderLayer;
 import com.newarsenal.client.render.ThrownAshenSpearRenderer;
 import com.newarsenal.client.sound.AshenSpearChannelingSoundHandler;
 import com.newarsenal.client.sound.FirelightMarkSoundHandler;
+import com.newarsenal.client.trail.TrailManager;
 import com.newarsenal.entity.ModEntities;
 import com.newarsenal.networking.BackWeaponActionPayload;
 import com.newarsenal.networking.SyncManaPayload;
@@ -14,6 +15,8 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -64,5 +67,22 @@ public class NewArsenalClient implements ClientModInitializer {
         });
 
         EntityRendererRegistry.register(ModEntities.THROWN_ASHEN_SPEAR, ThrownAshenSpearRenderer::new);
+
+        ClientTickEvents.START_LEVEL_TICK.register(level -> {
+            if (level.isClientSide()) {
+                TrailManager.onLevelTick(level);
+            }
+        });
+
+        LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
+            var poseStack = context.poseStack();
+            var collector = context.submitNodeCollector();
+            var cameraPos = context.levelState().cameraRenderState.pos;
+            TrailManager.onWorldRender(poseStack, cameraPos, collector);
+        });
+
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            TrailManager.onWorldUnload();
+        });
     }
 }

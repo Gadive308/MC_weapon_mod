@@ -7,6 +7,7 @@
         "AvatarRendererMixin",
         "CapeLayerMixin",
         "ArmPoseMixin",
+        "ClientLevelMixin",
         "HudMixin",
         "ArmorInvisibilityMixin",
         "HeldItemInvisibilityMixin",
