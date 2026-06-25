@@ -1,0 +1,68 @@
+package com.newarsenal.client;
+
+import com.newarsenal.client.gui.ManaBarOverlay;
+import com.newarsenal.client.render.BackWeaponRenderLayer;
+import com.newarsenal.client.render.ThrownAshenSpearRenderer;
+import com.newarsenal.client.sound.AshenSpearChannelingSoundHandler;
+import com.newarsenal.client.sound.FirelightMarkSoundHandler;
+import com.newarsenal.entity.ModEntities;
+import com.newarsenal.networking.BackWeaponActionPayload;
+import com.newarsenal.networking.SyncManaPayload;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.world.entity.EntityTypes;
+import org.lwjgl.glfw.GLFW;
+
+public class NewArsenalClient implements ClientModInitializer {
+    private static KeyMapping selectWeaponKey;
+    private static KeyMapping swapWeaponKey;
+
+    @Override
+    public void onInitializeClient() {
+        selectWeaponKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.new-arsenal.select_weapon",
+            GLFW.GLFW_KEY_R,
+            KeyMapping.Category.MISC
+        ));
+
+        swapWeaponKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.new-arsenal.swap_weapon",
+            GLFW.GLFW_KEY_G,
+            KeyMapping.Category.MISC
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.player == null) return;
+            AshenSpearChannelingSoundHandler.tick(client);
+            FirelightMarkSoundHandler.tick(client);
+            if (selectWeaponKey.consumeClick()) {
+                ClientPlayNetworking.send(new BackWeaponActionPayload(BackWeaponActionPayload.TOGGLE_HOLD));
+            }
+            if (swapWeaponKey.consumeClick()) {
+                ClientPlayNetworking.send(new BackWeaponActionPayload(BackWeaponActionPayload.SWAP));
+            }
+        });
+
+        ClientPlayNetworking.registerGlobalReceiver(SyncManaPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> ClientManaData.setMana(payload.mana()));
+        });
+
+        ManaBarOverlay.register();
+
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
+            if (entityType == EntityTypes.PLAYER) {
+                helper.register(new BackWeaponRenderLayer((RenderLayerParent<AvatarRenderState, PlayerModel>) renderer));
+            }
+        });
+
+        EntityRendererRegistry.register(ModEntities.THROWN_ASHEN_SPEAR, ThrownAshenSpearRenderer::new);
+    }
+}

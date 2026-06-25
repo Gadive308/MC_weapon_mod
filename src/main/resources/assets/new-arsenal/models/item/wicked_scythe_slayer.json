@@ -1,0 +1,6 @@
+{
+  "parent": "new-arsenal:item/wicked_scythe_default",
+  "textures": {
+    "layer0": "new-arsenal:item/wicked_scythe_slayer"
+  }
+}

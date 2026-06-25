@@ -1,0 +1,126 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "scale": 1.0,
+    "entries": [
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": ["gui", "ground", "fixed", "on_shelf"],
+              "model": {
+                "type": "minecraft:model",
+                "model": "new-arsenal:item/anchor_bone_in"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "new-arsenal:item/anchor_bone"
+          }
+        }
+      },
+      {
+        "threshold": 4,
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": ["gui", "ground", "fixed", "on_shelf"],
+              "model": {
+                "type": "minecraft:model",
+                "model": "new-arsenal:item/anchor_hazard_in"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "new-arsenal:item/anchor_hazard"
+          }
+        }
+      },
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": ["gui", "ground", "fixed", "on_shelf"],
+              "model": {
+                "type": "minecraft:model",
+                "model": "new-arsenal:item/anchor_lux_in"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "new-arsenal:item/anchor_lux"
+          }
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": ["gui", "ground", "fixed", "on_shelf"],
+              "model": {
+                "type": "minecraft:model",
+                "model": "new-arsenal:item/anchor_encrusted_in"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "new-arsenal:item/anchor_encrusted"
+          }
+        }
+      },
+      {
+        "threshold": 5,
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": ["gui", "ground", "fixed", "on_shelf"],
+              "model": {
+                "type": "minecraft:model",
+                "model": "new-arsenal:item/anchor_roze_in"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "new-arsenal:item/anchor_roze"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "property": "minecraft:display_context",
+      "cases": [
+        {
+          "when": ["gui", "ground", "fixed", "on_shelf"],
+          "model": {
+            "type": "minecraft:model",
+            "model": "new-arsenal:item/anchor_default_in"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "new-arsenal:item/anchor_default"
+      }
+    }
+  }
+}

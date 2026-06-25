@@ -1,0 +1,23 @@
+{
+    "required": true,
+    "package": "com.newarsenal.client.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "client": [
+        "AvatarRenderStateMixin",
+        "AvatarRendererMixin",
+        "CapeLayerMixin",
+        "ArmPoseMixin",
+        "HudMixin",
+        "ArmorInvisibilityMixin",
+        "HeldItemInvisibilityMixin",
+        "accessor.HudAccessor",
+        "accessor.ItemModelResolverAccessor",
+        "accessor.ItemStackRenderStateAccessor"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
+}

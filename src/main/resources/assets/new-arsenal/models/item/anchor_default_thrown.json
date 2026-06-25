@@ -1,0 +1,6 @@
+{
+	"parent": "new-arsenal:item/anchorblade_thrown",
+	"textures": {
+		"layer0": "new-arsenal:item/anchor_default"
+	}
+}

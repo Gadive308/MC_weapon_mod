@@ -1,0 +1,21 @@
+{
+    "required": true,
+    "package": "com.newarsenal.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "mixins": [
+        "StunMixin",
+        "MobStunMixin",
+        "EntityStunMixin",
+        "InventoryMixin",
+        "PlayerAttackStrengthMixin",
+        "PlayerCriticalMixin",
+        "FirelightAttackMixin",
+        "SwingSoundMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
+}

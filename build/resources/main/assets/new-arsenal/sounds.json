@@ -1,0 +1,82 @@
+{
+  "item.scythe.hit": {
+    "sounds": [
+      "new-arsenal:item/scythe_hit"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.scythe.hit"
+  },
+  "item.anchorblade.hit": {
+    "sounds": [
+      "new-arsenal:item/anchorblade_hit_1",
+      "new-arsenal:item/anchorblade_hit_2",
+      "new-arsenal:item/anchorblade_hit_3"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.anchorblade.hit"
+  },
+  "item.ashen_spear.hit": {
+    "sounds": [
+      {
+        "name": "new-arsenal:item/ashen_spear_hit",
+        "volume": 8.0
+      }
+    ],
+    "subtitle": "subtitles.new-arsenal.item.ashen_spear.hit"
+  },
+  "item.ashen_spear.critical_hit": {
+    "sounds": [
+      {
+        "name": "new-arsenal:item/ashen_spear_critical_hit",
+        "volume": 8.0
+      }
+    ],
+    "subtitle": "subtitles.new-arsenal.item.ashen_spear.critical_hit"
+  },
+  "item.ashen_spear.channeling": {
+    "sounds": [
+      "new-arsenal:item/ashen_spear_throw_channeling"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.ashen_spear.channeling"
+  },
+  "item.ashen_spear.throw_short": {
+    "sounds": [
+      "new-arsenal:item/ashen_spear_throw_short"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.ashen_spear.throw_short"
+  },
+  "item.ashen_spear.throw_long": {
+    "sounds": [
+      "new-arsenal:item/ashen_spear_throw_long"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.ashen_spear.throw_long"
+  },
+  "item.firelight.target": {
+    "sounds": [
+      "new-arsenal:item/firelight_target"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.firelight.target"
+  },
+  "item.firelight.hit": {
+    "sounds": [
+      "new-arsenal:item/firelight_hit"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.firelight.hit"
+  },
+  "item.firelight.critical_hit": {
+    "sounds": [
+      "new-arsenal:item/firelight_critical_hit"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.firelight.critical_hit"
+  },
+  "item.firelight.ability_hit": {
+    "sounds": [
+      "new-arsenal:item/firelight_ability_hit"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.firelight.ability_hit"
+  },
+  "item.firelight.ability_critical_hit": {
+    "sounds": [
+      "new-arsenal:item/firelight_ability_critical_hit"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.firelight.ability_critical_hit"
+  }
+}

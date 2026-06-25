@@ -1,0 +1,18 @@
+{
+    "item.new-arsenal.scythe": "Scythe",
+    "item.new-arsenal.anchorblade": "Anchorblade",
+    "item.new-arsenal.amarite_sword": "Amarite Sword",
+    "item.new-arsenal.ashen_spear": "Ashen Spear",
+    "item.new-arsenal.wicked_scythe": "Wicked Scythe",
+    "item.new-arsenal.firelight": "Firelight",
+    "item.new-arsenal.excalibur_morgan": "Excalibur Morgan",
+    "item.new-arsenal.twinister": "Twinister",
+    "item.new-arsenal.cactus_hammer": "Cactus Hammer",
+    "effect.new-arsenal.stun": "Stun",
+    "subtitles.new-arsenal.item.scythe.hit": "Scythe hits",
+    "subtitles.new-arsenal.item.anchorblade.hit": "Anchorblade hits",
+    "creativetab.new-arsenal.new_arsenal_tab": "New Arsenal",
+    "key.new-arsenal.select_weapon": "Select Back Weapon",
+    "key.new-arsenal.swap_weapon": "Swap Back Weapon",
+    "category.new-arsenal": "New Arsenal"
+}
