@@ -8,9 +8,11 @@ import com.newarsenal.item.AnchorbladeItem;
 import com.newarsenal.item.AshenSpearItem;
 import com.newarsenal.item.ExcaliburMorganItem;
 import com.newarsenal.item.FirelightItem;
+import com.newarsenal.item.FearmongerItem;
 import com.newarsenal.item.TwinisterItem;
 import com.newarsenal.item.ScytheItem;
 import com.newarsenal.item.WickedScytheItem;
+import com.newarsenal.legendary.ability.PhantomKnifeAbility;
 import com.newarsenal.util.ModTags;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -25,6 +27,7 @@ import net.minecraft.world.item.TridentItem;
 public class ModNetworking {
     public static void initialize() {
         PayloadTypeRegistry.serverboundPlay().register(BackWeaponActionPayload.TYPE, BackWeaponActionPayload.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(FearmongerActionPayload.TYPE, FearmongerActionPayload.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SyncManaPayload.TYPE, SyncManaPayload.STREAM_CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(BackWeaponActionPayload.TYPE, (payload, context) -> {
@@ -61,6 +64,17 @@ public class ModNetworking {
                 }
             });
         });
+
+        ServerPlayNetworking.registerGlobalReceiver(FearmongerActionPayload.TYPE, (payload, context) -> {
+            context.server().execute(() -> {
+                ServerPlayer player = context.player();
+                if (player == null) return;
+
+                if (payload.action() == FearmongerActionPayload.PHANTOM_KNIFE) {
+                    PhantomKnifeAbility.INSTANCE.tryUse(player, player.getMainHandItem());
+                }
+            });
+        });
     }
 
     private static boolean canPlaceOnBack(ItemStack stack) {
@@ -71,6 +85,7 @@ public class ModNetworking {
             || item instanceof AmariteSwordItem
             || item instanceof AshenSpearItem
             || item instanceof FirelightItem
+            || item instanceof FearmongerItem
             || item instanceof WickedScytheItem
             || item instanceof ExcaliburMorganItem
             || item instanceof TwinisterItem

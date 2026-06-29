@@ -78,5 +78,41 @@
       "new-arsenal:item/firelight_ability_critical_hit"
     ],
     "subtitle": "subtitles.new-arsenal.item.firelight.ability_critical_hit"
+  },
+  "item.fearmonger.backstab": {
+    "sounds": [
+      {
+        "name": "new-arsenal:item/ashen_spear_critical_hit",
+        "volume": 6.0
+      }
+    ],
+    "subtitle": "subtitles.new-arsenal.item.fearmonger.backstab"
+  },
+  "item.fearmonger.shadowstep": {
+    "sounds": [
+      "new-arsenal:item/firelight_ability_hit"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.fearmonger.shadowstep"
+  },
+  "item.fearmonger.laugh": {
+    "sounds": [
+      "new-arsenal:item/firelight_target"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.fearmonger.laugh"
+  },
+  "item.fearmonger.knife_throw": {
+    "sounds": [
+      "new-arsenal:item/ashen_spear_throw_short"
+    ],
+    "subtitle": "subtitles.new-arsenal.item.fearmonger.knife_throw"
+  },
+  "item.fearmonger.stab": {
+    "sounds": [
+      {
+        "name": "new-arsenal:item/ashen_spear_hit",
+        "volume": 5.0
+      }
+    ],
+    "subtitle": "subtitles.new-arsenal.item.fearmonger.stab"
   }
 }

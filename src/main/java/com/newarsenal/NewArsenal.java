@@ -7,6 +7,7 @@ import com.newarsenal.index.ModDamageTypes;
 import com.newarsenal.index.ModSounds;
 import com.newarsenal.item.ModDataComponents;
 import com.newarsenal.item.ModItems;
+import com.newarsenal.legendary.LegendaryWeaponManager;
 import com.newarsenal.networking.ModNetworking;
 import com.newarsenal.util.FirelightHandler;
 import com.newarsenal.util.ManaHandler;
@@ -42,6 +43,7 @@ public class NewArsenal implements ModInitializer {
         ModTags.initialize();
         ModAttachments.initialize();
         ModNetworking.initialize();
+        LegendaryWeaponManager.initialize();
         FirelightHandler.initialize();
         ManaHandler.initialize();
 
@@ -62,6 +64,7 @@ public class NewArsenal implements ModInitializer {
                     output.accept(ModItems.TWINISTER);
                     output.accept(ModItems.CACTUS_HAMMER);
                     output.accept(ModItems.TELEPATHY_COMPASS);
+                    output.accept(ModItems.FEARMONGER);
                 })
                 .build()
         );

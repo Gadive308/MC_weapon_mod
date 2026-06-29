@@ -2,12 +2,15 @@ package com.newarsenal.client;
 
 import com.newarsenal.client.gui.ManaBarOverlay;
 import com.newarsenal.client.render.BackWeaponRenderLayer;
+import com.newarsenal.client.render.PhantomKnifeRenderer;
 import com.newarsenal.client.render.ThrownAshenSpearRenderer;
 import com.newarsenal.client.sound.AshenSpearChannelingSoundHandler;
 import com.newarsenal.client.sound.FirelightMarkSoundHandler;
 import com.newarsenal.client.trail.TrailManager;
 import com.newarsenal.entity.ModEntities;
+import com.newarsenal.item.ModItems;
 import com.newarsenal.networking.BackWeaponActionPayload;
+import com.newarsenal.networking.FearmongerActionPayload;
 import com.newarsenal.networking.SyncManaPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -27,6 +30,7 @@ import org.lwjgl.glfw.GLFW;
 public class NewArsenalClient implements ClientModInitializer {
     private static KeyMapping selectWeaponKey;
     private static KeyMapping swapWeaponKey;
+    private static boolean wasAttackDown;
 
     @Override
     public void onInitializeClient() {
@@ -46,6 +50,11 @@ public class NewArsenalClient implements ClientModInitializer {
             if (client.player == null) return;
             AshenSpearChannelingSoundHandler.tick(client);
             FirelightMarkSoundHandler.tick(client);
+            boolean attackDown = client.options.keyAttack.isDown();
+            if (attackDown && !wasAttackDown && client.player.isCrouching() && client.player.getMainHandItem().is(ModItems.FEARMONGER)) {
+                ClientPlayNetworking.send(new FearmongerActionPayload(FearmongerActionPayload.PHANTOM_KNIFE));
+            }
+            wasAttackDown = attackDown;
             if (selectWeaponKey.consumeClick()) {
                 ClientPlayNetworking.send(new BackWeaponActionPayload(BackWeaponActionPayload.TOGGLE_HOLD));
             }
@@ -67,6 +76,7 @@ public class NewArsenalClient implements ClientModInitializer {
         });
 
         EntityRendererRegistry.register(ModEntities.THROWN_ASHEN_SPEAR, ThrownAshenSpearRenderer::new);
+        EntityRendererRegistry.register(ModEntities.PHANTOM_KNIFE, PhantomKnifeRenderer::new);
 
         ClientTickEvents.START_LEVEL_TICK.register(level -> {
             if (level.isClientSide()) {

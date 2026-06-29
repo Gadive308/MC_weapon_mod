@@ -20,6 +20,11 @@ public class ModSounds {
     public static final SoundEvent ITEM_FIRELIGHT_CRITICAL_HIT = register("item.firelight.critical_hit");
     public static final SoundEvent ITEM_FIRELIGHT_ABILITY_HIT = register("item.firelight.ability_hit");
     public static final SoundEvent ITEM_FIRELIGHT_ABILITY_CRITICAL_HIT = register("item.firelight.ability_critical_hit");
+    public static final SoundEvent ITEM_FEARMONGER_BACKSTAB = register("item.fearmonger.backstab");
+    public static final SoundEvent ITEM_FEARMONGER_SHADOWSTEP = register("item.fearmonger.shadowstep");
+    public static final SoundEvent ITEM_FEARMONGER_LAUGH = register("item.fearmonger.laugh");
+    public static final SoundEvent ITEM_FEARMONGER_KNIFE_THROW = register("item.fearmonger.knife_throw");
+    public static final SoundEvent ITEM_FEARMONGER_STAB = register("item.fearmonger.stab");
 
     public static void register() {}
 

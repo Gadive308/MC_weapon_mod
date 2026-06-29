@@ -1,6 +1,7 @@
 package com.newarsenal.item;
 
 import com.newarsenal.NewArsenal;
+import com.newarsenal.legendary.FearmongerConfig;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderSet;
@@ -9,11 +10,13 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwingAnimationType;
 import net.minecraft.world.item.component.AttackRange;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -34,6 +37,7 @@ public class ModItems {
     public static final ResourceKey<Item> TWINISTER_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("twinister"));
     public static final ResourceKey<Item> CACTUS_HAMMER_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("cactus_hammer"));
     public static final ResourceKey<Item> TELEPATHY_COMPASS_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("telepathycompass"));
+    public static final ResourceKey<Item> FEARMONGER_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("fearmonger"));
 
     public static final Item SCYTHE = Registry.register(
         BuiltInRegistries.ITEM,
@@ -78,6 +82,25 @@ public class ModItems {
                 List.of(Tool.Rule.deniesDrops(HolderSet.emptyNamed(BuiltInRegistries.BLOCK, ModTiers.SCYTHE.incorrectBlocksForDrops()))),
                 1.0F, 1, true
             ));
+    }
+
+    private static Item.Properties legendaryDaggerProps(ResourceKey<Item> key) {
+        return new Item.Properties()
+            .setId(key)
+            .stacksTo(1)
+            .durability(FearmongerConfig.DURABILITY)
+            .fireResistant()
+            .repairable(ModTiers.SCYTHE.repairItems())
+            .enchantable(ModTiers.SCYTHE.enchantmentValue())
+            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+            .component(DataComponents.RARITY, Rarity.EPIC)
+            .component(DataComponents.WEAPON, new Weapon(1, 0.0F))
+            .component(DataComponents.TOOL, new Tool(
+                List.of(Tool.Rule.deniesDrops(HolderSet.emptyNamed(BuiltInRegistries.BLOCK, ModTiers.SCYTHE.incorrectBlocksForDrops()))),
+                1.0F, 1, true
+            ))
+            .attributes(createWeaponAttributes(FearmongerConfig.BASE_DAMAGE, FearmongerConfig.ATTACK_SPEED));
     }
 
     public static final Item AMARITE_SWORD = Registry.register(
@@ -172,6 +195,12 @@ public class ModItems {
             baseWeaponProps(CACTUS_HAMMER_KEY)
                 .attributes(createWeaponAttributes(12.0, -3.2))
         )
+    );
+
+    public static final Item FEARMONGER = Registry.register(
+        BuiltInRegistries.ITEM,
+        FEARMONGER_KEY,
+        new FearmongerItem(legendaryDaggerProps(FEARMONGER_KEY))
     );
 
     private static ItemAttributeModifiers createWeaponAttributes(double damage, double speed) {
