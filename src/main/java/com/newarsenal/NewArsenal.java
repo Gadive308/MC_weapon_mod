@@ -61,6 +61,7 @@ public class NewArsenal implements ModInitializer {
                     output.accept(ModItems.EXCALIBUR_MORGAN);
                     output.accept(ModItems.TWINISTER);
                     output.accept(ModItems.CACTUS_HAMMER);
+                    output.accept(ModItems.TELEPATHY_COMPASS);
                 })
                 .build()
         );

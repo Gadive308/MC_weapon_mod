@@ -33,6 +33,7 @@ public class ModItems {
     public static final ResourceKey<Item> EXCALIBUR_MORGAN_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("excalibur_morgan"));
     public static final ResourceKey<Item> TWINISTER_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("twinister"));
     public static final ResourceKey<Item> CACTUS_HAMMER_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("cactus_hammer"));
+    public static final ResourceKey<Item> TELEPATHY_COMPASS_KEY = ResourceKey.create(Registries.ITEM, NewArsenal.id("telepathycompass"));
 
     public static final Item SCYTHE = Registry.register(
         BuiltInRegistries.ITEM,
@@ -151,6 +152,16 @@ public class ModItems {
         new TwinisterItem(
             baseWeaponProps(TWINISTER_KEY)
                 .attributes(createWeaponAttributes(10.0, -2.6))
+        )
+    );
+
+    public static final Item TELEPATHY_COMPASS = Registry.register(
+        BuiltInRegistries.ITEM,
+        TELEPATHY_COMPASS_KEY,
+        new TelepathyCompassItem(
+            new Item.Properties()
+                .setId(TELEPATHY_COMPASS_KEY)
+                .stacksTo(1)
         )
     );
 
