@@ -20,6 +20,8 @@
     "tooltip.new-arsenal.fearmonger.phantom_knife.desc": "Throw a spectral dagger that poisons and slows enemies.",
     "tooltip.new-arsenal.fearmonger.bound": "Bound Forever",
     "tooltip.new-arsenal.fearmonger.bound.desc": "This weapon always returns to its owner.",
+    "advancements.new-arsenal.the_new_fear.title": "The new FEAR",
+    "advancements.new-arsenal.the_new_fear.description": "Obtain Fearmonger.",
     "effect.new-arsenal.stun": "Stun",
     "subtitles.new-arsenal.item.scythe.hit": "Scythe hits",
     "subtitles.new-arsenal.item.anchorblade.hit": "Anchorblade hits",

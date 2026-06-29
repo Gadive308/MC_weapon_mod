@@ -4,11 +4,14 @@ import com.newarsenal.attachment.BackWeaponData;
 import com.newarsenal.attachment.ModAttachments;
 import com.newarsenal.item.FearmongerItem;
 import com.newarsenal.item.ModItems;
+import com.newarsenal.networking.SyncFearmongerCooldownPayload;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -19,11 +22,22 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 public final class LegendaryWeaponManager {
+    private static final int COOLDOWN_SYNC_INTERVAL_TICKS = 10;
+
     private static final Map<UUID, Map<String, Long>> COOLDOWNS = new HashMap<>();
+    private static final Map<UUID, ItemStack> DEATH_RETURNS = new HashMap<>();
 
     private LegendaryWeaponManager() {}
 
     public static void initialize() {
+        ServerPlayerEvents.ALLOW_DEATH.register((player, damageSource, damageAmount) -> {
+            rememberDeathBoundFearmonger(player);
+            return true;
+        });
+
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> restoreDeathBoundFearmonger(newPlayer));
+        ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> restoreDeathBoundFearmonger(newPlayer));
+
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (player.level() instanceof ServerLevel level) {
@@ -31,6 +45,24 @@ public final class LegendaryWeaponManager {
                 }
             }
         });
+    }
+
+    public static Optional<ItemStack> findOwnedFearmonger(ServerPlayer player) {
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (stack.is(ModItems.FEARMONGER) && OwnerData.isOwnedBy(stack, player.getUUID())) {
+                return Optional.of(stack);
+            }
+        }
+
+        BackWeaponData backData = player.getAttached(ModAttachments.BACK_WEAPON);
+        if (backData != null
+            && backData.backWeapon().is(ModItems.FEARMONGER)
+            && OwnerData.isOwnedBy(backData.backWeapon(), player.getUUID())) {
+            return Optional.of(backData.backWeapon());
+        }
+
+        return Optional.empty();
     }
 
     public static boolean isOnCooldown(ServerPlayer player, LegendaryAbility ability) {
@@ -49,6 +81,7 @@ public final class LegendaryWeaponManager {
         COOLDOWNS
             .computeIfAbsent(player.getUUID(), ignored -> new HashMap<>())
             .put(ability.id(), player.level().getGameTime() + ability.cooldownTicks());
+        syncCooldowns(player);
     }
 
     public static void onInventoryTick(ServerLevel level, Entity entity, ItemStack stack) {
@@ -104,6 +137,28 @@ public final class LegendaryWeaponManager {
                 FearmongerParticleManager.ambient(level, player);
             }
         }
+
+        if (level.getGameTime() % COOLDOWN_SYNC_INTERVAL_TICKS == 0L && (ownedCopies > 0 || hasActiveCooldown(player))) {
+            syncCooldowns(player);
+        }
+    }
+
+    private static boolean hasActiveCooldown(ServerPlayer player) {
+        return remainingCooldown(player, FearmongerConfig.SHADOWSTEP_ABILITY_ID) > 0
+            || remainingCooldown(player, FearmongerConfig.PHANTOM_KNIFE_ABILITY_ID) > 0;
+    }
+
+    private static void syncCooldowns(ServerPlayer player) {
+        if (!ServerPlayNetworking.canSend(player, SyncFearmongerCooldownPayload.TYPE)) {
+            return;
+        }
+
+        ServerPlayNetworking.send(player, new SyncFearmongerCooldownPayload(
+            remainingCooldown(player, FearmongerConfig.SHADOWSTEP_ABILITY_ID),
+            FearmongerConfig.SHADOWSTEP_COOLDOWN_TICKS,
+            remainingCooldown(player, FearmongerConfig.PHANTOM_KNIFE_ABILITY_ID),
+            FearmongerConfig.PHANTOM_KNIFE_COOLDOWN_TICKS
+        ));
     }
 
     private static boolean normalizeHeldStack(ServerLevel level, ServerPlayer holder, ItemStack stack) {
@@ -186,16 +241,45 @@ public final class LegendaryWeaponManager {
     }
 
     private static boolean hasFearmonger(ServerPlayer player) {
+        return findOwnedFearmonger(player).isPresent();
+    }
+
+    private static boolean hasFearmongerInInventory(ServerPlayer player) {
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
             if (stack.is(ModItems.FEARMONGER) && OwnerData.isOwnedBy(stack, player.getUUID())) {
                 return true;
             }
         }
-        BackWeaponData backData = player.getAttached(ModAttachments.BACK_WEAPON);
-        return backData != null
-            && backData.backWeapon().is(ModItems.FEARMONGER)
-            && OwnerData.isOwnedBy(backData.backWeapon(), player.getUUID());
+        return false;
+    }
+
+    private static void rememberDeathBoundFearmonger(ServerPlayer player) {
+        findOwnedFearmonger(player).ifPresent(stack -> {
+            ItemStack saved = stack.copyWithCount(1);
+            OwnerData.setOwner(saved, player.getUUID());
+            if (player.level() instanceof ServerLevel level) {
+                ensureBindingCurse(level, saved);
+            }
+            DEATH_RETURNS.put(player.getUUID(), saved);
+        });
+    }
+
+    private static void restoreDeathBoundFearmonger(ServerPlayer player) {
+        ItemStack saved = DEATH_RETURNS.remove(player.getUUID());
+        if (saved == null || hasFearmongerInInventory(player)) {
+            return;
+        }
+
+        ItemStack restored = saved.copyWithCount(1);
+        OwnerData.setOwner(restored, player.getUUID());
+        if (player.level() instanceof ServerLevel level) {
+            ensureBindingCurse(level, restored);
+        }
+
+        if (!player.getInventory().add(restored)) {
+            player.getInventory().setItem(player.getInventory().getSelectedSlot(), restored);
+        }
     }
 
     private static void ensureBindingCurse(ServerLevel level, ItemStack stack) {

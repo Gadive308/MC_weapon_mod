@@ -29,6 +29,7 @@ public class ModNetworking {
         PayloadTypeRegistry.serverboundPlay().register(BackWeaponActionPayload.TYPE, BackWeaponActionPayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(FearmongerActionPayload.TYPE, FearmongerActionPayload.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SyncManaPayload.TYPE, SyncManaPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncFearmongerCooldownPayload.TYPE, SyncFearmongerCooldownPayload.STREAM_CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(BackWeaponActionPayload.TYPE, (payload, context) -> {
             context.server().execute(() -> {

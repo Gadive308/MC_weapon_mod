@@ -1,5 +1,6 @@
 package com.newarsenal.client;
 
+import com.newarsenal.client.gui.FearmongerCooldownOverlay;
 import com.newarsenal.client.gui.ManaBarOverlay;
 import com.newarsenal.client.render.BackWeaponRenderLayer;
 import com.newarsenal.client.render.PhantomKnifeRenderer;
@@ -11,6 +12,7 @@ import com.newarsenal.entity.ModEntities;
 import com.newarsenal.item.ModItems;
 import com.newarsenal.networking.BackWeaponActionPayload;
 import com.newarsenal.networking.FearmongerActionPayload;
+import com.newarsenal.networking.SyncFearmongerCooldownPayload;
 import com.newarsenal.networking.SyncManaPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -47,6 +49,7 @@ public class NewArsenalClient implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            ClientFearmongerCooldownData.tick();
             if (client.player == null) return;
             AshenSpearChannelingSoundHandler.tick(client);
             FirelightMarkSoundHandler.tick(client);
@@ -67,7 +70,17 @@ public class NewArsenalClient implements ClientModInitializer {
             context.client().execute(() -> ClientManaData.setMana(payload.mana()));
         });
 
+        ClientPlayNetworking.registerGlobalReceiver(SyncFearmongerCooldownPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> ClientFearmongerCooldownData.set(
+                payload.shadowstepRemaining(),
+                payload.shadowstepMax(),
+                payload.phantomKnifeRemaining(),
+                payload.phantomKnifeMax()
+            ));
+        });
+
         ManaBarOverlay.register();
+        FearmongerCooldownOverlay.register();
 
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
             if (entityType == EntityTypes.PLAYER) {
@@ -93,6 +106,7 @@ public class NewArsenalClient implements ClientModInitializer {
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             TrailManager.onWorldUnload();
+            ClientFearmongerCooldownData.reset();
         });
     }
 }

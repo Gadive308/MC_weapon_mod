@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "has_fearmonger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "new-arsenal:fearmonger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.new-arsenal.the_new_fear.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "id": "new-arsenal:fearmonger"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.new-arsenal.the_new_fear.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_fearmonger"
+    ]
+  ]
+}

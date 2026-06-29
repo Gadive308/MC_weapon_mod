@@ -63,7 +63,7 @@ public final class ShadowstepAbility implements LegendaryAbility {
         player.fallDistance = 0.0F;
         player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, FearmongerConfig.INVISIBILITY_DURATION_TICKS, 0, false, false, true));
 
-        createDarknessField(level, player.position());
+        createDarknessField(level, player, player.position());
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.ITEM_FEARMONGER_LAUGH, SoundSource.PLAYERS, 1.0F, 0.8F);
         LegendaryWeaponManager.startCooldown(player, this);
         return true;
@@ -101,7 +101,7 @@ public final class ShadowstepAbility implements LegendaryAbility {
             && floor.entityCanStandOn(level, floorPos, player);
     }
 
-    private static void createDarknessField(ServerLevel level, Vec3 center) {
+    private static void createDarknessField(ServerLevel level, ServerPlayer caster, Vec3 center) {
         FearmongerParticleManager.darknessField(level, center);
         AABB field = new AABB(
             center.x - FearmongerConfig.DARKNESS_FIELD_RADIUS,
@@ -112,7 +112,7 @@ public final class ShadowstepAbility implements LegendaryAbility {
             center.z + FearmongerConfig.DARKNESS_FIELD_RADIUS
         );
 
-        List<Entity> entities = level.getEntities((Entity) null, field, entity -> entity instanceof LivingEntity);
+        List<Entity> entities = level.getEntities((Entity) null, field, entity -> entity instanceof LivingEntity && entity != caster);
         for (Entity entity : entities) {
             if (entity instanceof LivingEntity living) {
                 living.addEffect(new MobEffectInstance(MobEffects.DARKNESS, FearmongerConfig.DARKNESS_DURATION_TICKS, 0, false, true, true));

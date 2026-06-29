@@ -12,6 +12,7 @@
         "FirelightAttackMixin",
         "FearmongerBackstabMixin",
         "FearmongerItemEntityMixin",
+        "FearmongerSwingMixin",
         "SwingSoundMixin",
         "VindicatorEquipmentMixin"
     ],
