@@ -2,7 +2,6 @@ package com.newarsenal.item;
 
 import com.newarsenal.attachment.BackWeaponData;
 import com.newarsenal.attachment.ModAttachments;
-import com.newarsenal.effect.ModEffects;
 import com.newarsenal.index.ModSounds;
 import com.newarsenal.util.PlayerAttackStrengthAccess;
 import net.minecraft.core.HolderSet;
@@ -13,7 +12,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -39,7 +37,6 @@ import java.util.List;
 public class ScytheItem extends Item {
     private static final float AOE_RADIUS = 3.0F;
     private static final float AOE_DAMAGE = 4.0F;
-    private static final int STUN_DURATION = 10;
     private static final int SHIELD_COOLDOWN = 100;
 
     public ScytheItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties) {
@@ -109,8 +106,6 @@ public class ScytheItem extends Item {
                 && !attacker.isPassenger();
 
             if (isCritical) {
-                target.addEffect(new MobEffectInstance(ModEffects.STUN, STUN_DURATION, 0, false, true));
-
                 if (target.isBlocking()) {
                     ItemStack activeItem = target.getUseItem();
                     target.stopUsingItem();
