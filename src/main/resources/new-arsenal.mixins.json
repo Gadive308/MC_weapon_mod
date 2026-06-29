@@ -10,7 +10,8 @@
         "PlayerAttackStrengthMixin",
         "PlayerCriticalMixin",
         "FirelightAttackMixin",
-        "SwingSoundMixin"
+        "SwingSoundMixin",
+        "VindicatorEquipmentMixin"
     ],
     "injectors": {
         "defaultRequire": 1

@@ -6,14 +6,11 @@ import com.newarsenal.index.ModSounds;
 import com.newarsenal.util.PlayerAttackStrengthAccess;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -29,14 +26,11 @@ import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
 public class ScytheItem extends Item {
-    private static final float AOE_RADIUS = 3.0F;
-    private static final float AOE_DAMAGE = 4.0F;
     private static final int SHIELD_COOLDOWN = 100;
 
     public ScytheItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties) {
@@ -114,25 +108,9 @@ public class ScytheItem extends Item {
                     }
                 }
 
-                Vec3 pull = attacker.position().subtract(target.position()).normalize().scale(0.8);
+                Vec3 pull = attacker.position().subtract(target.position()).normalize().scale(0.5);
                 target.setDeltaMovement(pull.x, 0.2, pull.z);
                 target.hurtMarked = true;
-            } else {
-                AABB box = target.getBoundingBox().inflate(AOE_RADIUS, 1.0, AOE_RADIUS);
-                List<Entity> nearby = target.level().getEntities(target, box);
-
-                for (Entity entity : nearby) {
-                    if (entity != attacker && entity != target && entity instanceof LivingEntity living && living.isAlive()) {
-                        living.hurt(attacker.damageSources().mobAttack(attacker), AOE_DAMAGE);
-                    }
-                }
-
-                if (attacker.level() instanceof ServerLevel serverLevel) {
-                    double x = attacker.getX() + -Math.sin(Math.toRadians(attacker.getYRot()));
-                    double y = attacker.getY() + attacker.getBbHeight() * 0.5;
-                    double z = attacker.getZ() + Math.cos(Math.toRadians(attacker.getYRot()));
-                    serverLevel.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
-                }
             }
 
             target.level().playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.ITEM_SCYTHE_HIT, target.getSoundSource(), 1.0F, (float) (1.0F + attacker.getRandom().nextGaussian() / 10.0));
